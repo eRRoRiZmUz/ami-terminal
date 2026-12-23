@@ -9,7 +9,6 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --test test/*.test.ts",
     "notices": "node scripts/notices.mjs",
-    "site": "vite build site",
     "tauri": "tauri"
   },
   "dependencies": {

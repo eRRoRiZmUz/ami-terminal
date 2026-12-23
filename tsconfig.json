@@ -13,5 +13,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "test/mock.ts", "site/main.ts"]
+  "include": ["src", "test/mock.ts"]
 }

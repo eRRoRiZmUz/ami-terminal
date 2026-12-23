@@ -4,7 +4,7 @@
 
 Mac, Windows-д зориулсан, төслүүдийг тань төвдөө тавьсан терминал. Монгол, англи хэлтэй, үнэгүй, нээлттэй эхтэй.
 
-![Ami Terminal-ын цонх](site/public/shot-mn.jpg)
+![Ami Terminal-ын цонх](docs/shot-mn.jpg)
 
 ## Юу хийдэг вэ
 
@@ -67,8 +67,8 @@ npm test
 npx tauri build
 ```
 
-`npm run dev` and `http://localhost:1420/?mock` show the interface in a browser with made-up data. `npm run site` builds the website into `site/dist`.
+`npm run dev` and `http://localhost:1420/?mock` show the interface in a browser with made-up data. The website is a project of its own, [ami-web](https://github.com/eRRoRiZmUz/ami-web).
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). The orb comes from [OpenUltron](https://github.com/codeWithNitish01/OpenUltron) under the Apache License 2.0, see [licenses](licenses). The same folder lists the libraries inside the app. The website's fonts, Exo 2 and Onest, are under the SIL Open Font License. Ami is not an official version of OpenUltron.
+MIT, see [LICENSE](LICENSE). The orb comes from [OpenUltron](https://github.com/codeWithNitish01/OpenUltron) under the Apache License 2.0, see [licenses](licenses). The same folder lists the libraries inside the app. Ami is not an official version of OpenUltron.
