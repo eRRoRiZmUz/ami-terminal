@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ami Terminal</title>
+<meta name="description" content="Mac, Windows-д зориулсан үнэгүй, нээлттэй эхийн терминал. Компьютерийн төлөв, төслүүд, дуугаар хариулдаг туслах нэг цонхонд.">
+<meta property="og:title" content="Ami Terminal">
+<meta property="og:description" content="A free, open source terminal for Mac and Windows with a voice.">
+<link rel="icon" href="./icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="fx">
+<header>
+  <a class="brand" href="#top"><img src="./icon.png" alt="" width="32" height="32">Ami Terminal</a>
+  <nav>
+    <a href="#features" data-t="navFeatures">Боломжууд</a>
+    <a href="#ultron">Ultron</a>
+    <a href="#install" data-t="navInstall">Суулгах</a>
+    <button id="lang" type="button" lang="en">English</button>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1 data-t="title">Амь орсон терминал</h1>
+      <p class="lead" data-t="lead">Ami нь төслүүд, компьютерийн төлөв, командын алдааны тайлбарыг нэг цонхонд харуулна. Асуувал дуугаар хариулна. Үнэгүй, нээлттэй эхтэй.</p>
+      <div class="get">
+        <a class="button" id="get-mac" href="#install"><span data-t="getMac">Mac-д татах</span></a>
+        <a class="button" id="get-win" href="#install"><span data-t="getWin">Windows-д татах</span></a>
+      </div>
+      <p class="small"><span data-t="ver">Хувилбар</span> <span id="version"></span>. <span data-t="sizes">macOS (Apple silicon, Intel) 6 MB, Windows 10, 11 (туршилтын).</span></p>
+    </div>
+    <figure>
+      <button id="orb" type="button" data-label="orbLabel" aria-label="Бөмбөлгийн дараагийн төлөвийг харах"><canvas id="orb-canvas"></canvas></button>
+      <figcaption id="orb-text" aria-live="polite"></figcaption>
+    </figure>
+  </section>
+
+  <section class="shot"><img id="shot" src="./shot-mn.jpg" width="2480" height="1552" data-alt="shotAlt" alt="Ami Terminal-ын цонх: дээд талд табууд, зүүн талд төслүүд, голд командууд, баруун талд CPU, git, Ultron"></section>
+
+  <section class="light" id="features">
+    <h2 data-t="featTitle">Өдөр тутмын ажилд</h2>
+    <dl>
+      <div><dt data-t="f1t">Төслөө нэг даралтаар асаана</dt><dd data-t="f1">Хавтсаа нэмээд <code>npm run dev</code> шиг командыг нь оноож өгнө. Дараа нь нэг дарахад таб нээгдэж, сервер асна.</dd></div>
+      <div><dt data-t="f2t">Юу ажиллаж байгааг харна</dt><dd data-t="f2">CPU, санах ой, сүлжээ, git-ийн өөрчлөлт, ажиллаж байгаа серверүүд баруун талд байнга харагдана.</dd></div>
+      <div><dt data-t="f3t">Төсөл бүр өөрийн табтай</dt><dd data-t="f3">Зүүн талын зурваст төсөл бүр нэг дүрстэй. Дарахад тэр төслийн табууд гарна. Аппыг дахин нээхэд таб, хуваасан цонх хэвээрээ байна.</dd></div>
+      <div><dt data-t="f4t">Алдаа гарсан командыг шууд олно</dt><dd data-t="f4">Команд бүрийн хажууд өнгөт цэг бий: ногоон нь болсон, улаан нь алдаатай. Цэг дээр очоод гаралтыг хуулах, дахин ажиллуулах, Ultron-оор тайлбарлуулах боломжтой.</dd></div>
+      <div><dt data-t="f5t">Бичиж дуусахаас өмнө санал болгоно</dt><dd data-t="f5">zsh, bash дээр өмнөх команд, файл, git салбар, <code>package.json</code>-ийн скриптээс санал гаргана. Баруун сум дарж авна.</dd></div>
+      <div><dt data-t="f6t">Монгол, англи хэлтэй</dt><dd data-t="f6">Хэл, өнгө, фонтоо тохиргооноос солино. vim, ssh, өөрийн zsh болон PowerShell тохиргоо хэвээрээ ажиллана.</dd></div>
+      <div><dt data-t="f7t">Бүх үйлдэл нэг цэсэнд</dt><dd data-t="f7">Үйлдлийн нэрээр хайж, Enter дарж ажиллуулна. Терминал доторх бичвэрээс бас хайна.</dd></div>
+      <div><dt data-t="f8t">Файлын замыг дарж нээнэ</dt><dd data-t="f8">Гаралтад байгаа вэб холбоос, файлын замыг Command (Windows дээр Ctrl) дараад товшино. Скрипт, програмыг нээхгүй, зөвхөн хавтсыг нь харуулна.</dd></div>
+      <div><dt data-t="f9t">Finder-ээс шууд нээнэ</dt><dd data-t="f9">Mac дээр хавтас эсвэл <code>.command</code> файлаа Ami-аар нээж болно. Скрипт өөрөө ажиллахгүй, командын мөрөнд хүлээнэ.</dd></div>
+    </dl>
+  </section>
+
+  <section id="ultron" class="ultron">
+    <div>
+      <h2 data-t="ulTitle">Ultron таны компьютерээс гардаггүй</h2>
+      <p data-t="ul1">Бөмбөлөг дээр дараад англиар асуухад дуугаар хариулна. Гурван өгүүлбэр уншиж дуугаа таниулбал бусдын дууг үл тооно. Командыг өөрөө ажиллуулахгүй: командын мөрөнд тавиад, Enter-ийг танд үлдээнэ.</p>
+      <p data-t="ul2">Яриа таних, хариулах, дуу гаргах загварууд бүгд таны компьютер дээр ажиллана. Асуулт, терминалын текст, дууны бичлэг интернэт рүү явахгүй. Бүртгэл, telemetry байхгүй.</p>
+      <p data-t="ul3">Ultron-ыг хүсвэл л суулгана. Нэг удаа 5 GB орчим татна. Хариултын загвар жижиг тул англиар илүү сайн, монголоор болхи хариулна.</p>
+    </div>
+    <div>
+      <h3 data-t="useTitle">Хэр их санах ой хэрэглэх вэ</h3>
+      <ul class="bars">
+        <li><span data-t="use2">Яриа таних хэсэгтэй сервер</span><b>0.7 GB</b><i style="width:14%"></i></li>
+        <li><span data-t="use3">Дуу гаргах үед</span><b>0.6 GB</b><i style="width:12%"></i></li>
+        <li><span data-t="use4">Хариултын загвар</span><b>3.8 GB</b><i style="width:74%"></i></li>
+      </ul>
+      <p class="small" data-t="useNote">M4, 16 GB санах ойтой Mac дээр хэмжсэн. Ultron анхны асуулт хүртэл асахгүй, терминалыг хаахад унтарна. Дууны болон хариултын загвар нэг минут хэрэглэхгүй бол санах ойгоо чөлөөлнө.</p>
+    </div>
+  </section>
+
+  <section class="light" id="install">
+    <h2 data-t="insTitle">Суулгах</h2>
+    <div class="two">
+      <div>
+        <h3>Mac</h3>
+        <ol>
+          <li data-t="m1">Татсан файлаа нээгээд Ami Terminal-ыг Applications руу чирнэ.</li>
+          <li data-t="m2">Анх нээхэд macOS зөвшөөрөхгүй. Апп Apple-аар хараахан баталгаажаагүй байгаа.</li>
+          <li data-t="m3">System Settings, Privacy &amp; Security хэсэгт орж Open Anyway дарна. Энэ нэг л удаа шаардлагатай.</li>
+        </ol>
+        <a class="button" id="get-mac2" href="#"><span data-t="getMac">Mac-д татах</span></a>
+      </div>
+      <div>
+        <h3>Windows</h3>
+        <ol>
+          <li data-t="w1">Татсан setup файлаа ажиллуулна. Администратор эрх хэрэггүй.</li>
+          <li data-t="w2">SmartScreen анхааруулбал More info, дараа нь Run anyway дарна.</li>
+          <li data-t="w3">Windows хувилбар туршилтын шатандаа. Алдаа гарвал GitHub дээр бичээрэй.</li>
+        </ol>
+        <a class="button" id="get-win2" href="#"><span data-t="getWin">Windows-д татах</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><a id="source" href="#" data-t="source">GitHub дээрх эх код</a> <a id="all" href="#" data-t="all">Бүх хувилбар</a></p>
+  <p data-t="credit">MIT лицензтэй. Бөмбөлөг нь <a href="https://github.com/codeWithNitish01/OpenUltron">OpenUltron</a>-оос. Ami нь OpenUltron төслийн албан ёсны хувилбар биш.</p>
+</footer>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

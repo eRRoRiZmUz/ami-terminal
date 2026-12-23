@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ami Terminal</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header id="topbar" data-tauri-drag-region>
+        <div id="tabs" role="tablist" data-tauri-drag-region></div>
+        <button id="new-tab" class="icon-button"></button>
+        <button id="hud-toggle">HUD</button>
+      </header>
+      <nav id="projects"></nav>
+      <div id="stage"></div>
+    </main>
+    <aside id="hud" hidden>
+      <div class="hud-top" data-tauri-drag-region><span id="hud-clock"></span></div>
+      <section>
+        <div class="hud-row"><span class="k" data-t="hudCpu"></span><span class="v" id="hud-cpu"></span></div>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline id="hud-cpu-line" /></svg>
+        <div class="hud-row"><span class="k" data-t="hudMem"></span><span class="v" id="hud-mem"></span></div>
+        <div class="bar"><div id="hud-mem-bar"></div></div>
+        <div class="hud-row"><span class="k" data-t="hudDown"></span><span class="v" id="hud-rx"></span></div>
+        <div class="hud-row"><span class="k" data-t="hudUp"></span><span class="v" id="hud-tx"></span></div>
+      </section>
+      <section><h2 data-t="hudGit"></h2><div id="hud-git"></div></section>
+      <section>
+        <h2><span data-t="hudProjects"></span><button id="hud-add" data-title="addProject"></button></h2>
+        <div id="hud-projects"></div>
+      </section>
+      <section><h2 data-t="hudServers"></h2><div id="hud-servers"></div></section>
+      <section id="ultron">
+        <h2>Ultron <span id="ul-status" role="status"></span></h2>
+        <button id="ul-orb" data-title="ulTalk"><canvas id="ul-canvas"></canvas></button>
+        <button id="ul-learn"></button>
+        <div id="ul-missing" hidden>
+          <span data-t="ulMissing"></span>
+          <button id="ul-setup" class="hud-item" data-t="ulSetup"></button>
+        </div>
+        <div id="ul-log" aria-live="polite"></div>
+        <form id="ul-form">
+          <textarea id="ul-input" rows="2" data-placeholder="ulPlaceholder"></textarea>
+          <button id="ul-send"></button>
+        </form>
+      </section>
+      <button id="hud-fx"></button>
+    </aside>
+    <dialog id="project-modal" class="dialog" aria-labelledby="pj-title">
+      <form id="project-form">
+        <h2 id="pj-title" data-t="project"></h2>
+        <label><span data-t="projectName"></span><input id="pj-name" autocomplete="off" spellcheck="false" /></label>
+        <label><span data-t="projectFolder"></span><input id="pj-dir" autocomplete="off" spellcheck="false" /></label>
+        <label><span data-t="projectCommand"></span><input id="pj-cmd" autocomplete="off" spellcheck="false" aria-describedby="pj-hint" /></label>
+        <div id="pj-scripts"></div>
+        <p id="pj-hint" class="hint" data-t="projectCommandHint"></p>
+        <p id="pj-error" role="alert"></p>
+        <div class="buttons">
+          <button type="button" id="pj-cancel" data-t="cancel"></button>
+          <button class="primary" data-t="ok"></button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="settings" class="dialog" aria-labelledby="st-title">
+      <form method="dialog">
+        <h2 id="st-title" data-t="do_settings"></h2>
+        <label><span data-t="setLanguage"></span><select id="st-lang"><option value="mn">Монгол</option><option value="en">English</option></select></label>
+        <label><span data-t="setTheme"></span><select id="st-theme"></select></label>
+        <label><span data-t="setFont"></span><input id="st-font" list="st-fonts" autocomplete="off" spellcheck="false" aria-describedby="st-hint" /></label>
+        <datalist id="st-fonts"><option>SF Mono</option><option>Menlo</option><option>JetBrains Mono</option><option>Fira Code</option><option>Cascadia Mono</option><option>Consolas</option><option>IBM Plex Mono</option></datalist>
+        <p id="st-hint" class="hint" data-t="setFontHint"></p>
+        <label><span data-t="setSize"></span><input id="st-size" type="number" step="1" required /></label>
+        <label class="check"><input id="st-fx" type="checkbox" /><span data-t="setEffects"></span></label>
+        <div class="buttons"><button class="primary" data-t="close"></button></div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

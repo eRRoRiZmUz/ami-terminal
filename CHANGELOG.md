@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.4.0
+
+The first version of Ami written from scratch. Tabs of earlier versions are not carried over.
+
+- Projects in a strip on the left, tabs on top, split panes. Everything comes back after a restart.
+- A dot beside every command shows whether it worked. Copy its output, run it again, jump between commands or ask why it failed.
+- Suggestions from history, files, git branches and `package.json` scripts in zsh and bash.
+- Command palette, search in the terminal, web links and file paths that open with a click.
+- Settings for language, colours, font, text size and effects.
+- Folders and `.command` files open from Finder. Scripts wait in the command line.
+- HUD and Ultron in the panel on the right.
+- The Windows version is a beta and has not been tried on a real computer yet.

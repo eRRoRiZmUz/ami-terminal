@@ -1,0 +1,65 @@
+# A tag such as v0.4.0 builds both installers into a draft release. Publishing it is done by hand.
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  build:
+    needs: checks
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            args: --target universal-apple-darwin --bundles dmg
+            from: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            to: universal.dmg
+          - os: windows-latest
+            args: --bundles nsis
+            from: src-tauri/target/release/bundle/nsis/*-setup.exe
+            to: windows-x64-setup.exe
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: The tag is the app's version
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: npm ci
+      - run: npx tauri build ${{ matrix.args }}
+      - name: Name the file like the website's links
+        run: mkdir out && mv ${{ matrix.from }} "out/Ami-Terminal-${GITHUB_REF_NAME#v}-${{ matrix.to }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.to }}
+          path: out/*
+          if-no-files-found: error
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - run: cd out && sha256sum * > SHA256SUMS.txt && gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Ami Terminal ${GITHUB_REF_NAME#v}" --notes "See CHANGELOG.md for what changed." ./*
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
