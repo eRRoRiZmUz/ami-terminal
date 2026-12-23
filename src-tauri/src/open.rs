@@ -125,7 +125,9 @@ mod tests {
         for text in ["src/a.ts", "./src/a.ts:12", "src/a.ts:12:5", "src/../src/a.ts"] {
             assert_eq!(resolve(cwd, text), Some(dir.join("src/a.ts")), "{text}");
         }
-        assert_eq!(resolve("/", dir.join("src").to_str().unwrap()), Some(dir.join("src")));
+        // The long form of Windows paths is never printed in a terminal, and it is refused.
+        let printed = dir.join("src").to_str().unwrap().replacen(r"\\?\", "", 1);
+        assert_eq!(resolve("/", &printed), Some(dir.join("src")));
         for text in ["", "nothing.ts", "src/a.ts:12:5:7", "src/a.ts:x", "src/a.ts:", "src/a.ts\n", "src/a.ts\0", "https://ami.mn", "file:///etc/hosts"] {
             assert_eq!(resolve(cwd, text), None, "{text:?}");
         }

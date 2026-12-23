@@ -18,20 +18,6 @@
     </main>
     <aside id="hud" hidden>
       <div class="hud-top" data-tauri-drag-region><span id="hud-clock"></span></div>
-      <section>
-        <div class="hud-row"><span class="k" data-t="hudCpu"></span><span class="v" id="hud-cpu"></span></div>
-        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline id="hud-cpu-line" /></svg>
-        <div class="hud-row"><span class="k" data-t="hudMem"></span><span class="v" id="hud-mem"></span></div>
-        <div class="bar"><div id="hud-mem-bar"></div></div>
-        <div class="hud-row"><span class="k" data-t="hudDown"></span><span class="v" id="hud-rx"></span></div>
-        <div class="hud-row"><span class="k" data-t="hudUp"></span><span class="v" id="hud-tx"></span></div>
-      </section>
-      <section><h2 data-t="hudGit"></h2><div id="hud-git"></div></section>
-      <section>
-        <h2><span data-t="hudProjects"></span><button id="hud-add" data-title="addProject"></button></h2>
-        <div id="hud-projects"></div>
-      </section>
-      <section><h2 data-t="hudServers"></h2><div id="hud-servers"></div></section>
       <section id="ultron">
         <h2>Ultron <span id="ul-status" role="status"></span></h2>
         <button id="ul-orb" data-title="ulTalk"><canvas id="ul-canvas"></canvas></button>
@@ -46,6 +32,20 @@
           <button id="ul-send"></button>
         </form>
       </section>
+      <section>
+        <div class="hud-row"><span class="k" data-t="hudCpu"></span><span class="v" id="hud-cpu"></span></div>
+        <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline id="hud-cpu-line" /></svg>
+        <div class="hud-row"><span class="k" data-t="hudMem"></span><span class="v" id="hud-mem"></span></div>
+        <div class="bar"><div id="hud-mem-bar"></div></div>
+        <div class="hud-row"><span class="k" data-t="hudDown"></span><span class="v" id="hud-rx"></span></div>
+        <div class="hud-row"><span class="k" data-t="hudUp"></span><span class="v" id="hud-tx"></span></div>
+      </section>
+      <section><h2 data-t="hudGit"></h2><div id="hud-git"></div></section>
+      <section>
+        <h2><span data-t="hudProjects"></span><button id="hud-add" data-title="addProject"></button></h2>
+        <div id="hud-projects"></div>
+      </section>
+      <section><h2 data-t="hudServers"></h2><div id="hud-servers"></div></section>
       <button id="hud-fx"></button>
     </aside>
     <dialog id="project-modal" class="dialog" aria-labelledby="pj-title">
