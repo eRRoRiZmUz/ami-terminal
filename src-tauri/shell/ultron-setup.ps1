@@ -1,4 +1,4 @@
-# Installs what the Ultron panel of Ami Terminal needs: uv, Ollama, OpenUltron and a model.
+# Installs what the Ami panel of Ami Terminal needs: uv, Ollama, OpenUltron and a model.
 # Everything of OpenUltron goes to ~/.ami/openultron. Safe to run again.
 param([string]$Model = 'qwen3.5:4b')
 $ErrorActionPreference = 'Stop'
@@ -59,4 +59,4 @@ try {
   foreach ($i in 1..5) { ollama pull $Model; if (-not $LASTEXITCODE) { break }; Start-Sleep 3 }
   Test-Exit
 } finally { if ($server) { Stop-Process $server } }
-Write-Host 'Done. Click the Ami window and ask Ultron something.'
+Write-Host 'Done. Go back to Ami Terminal and ask Ami something.'

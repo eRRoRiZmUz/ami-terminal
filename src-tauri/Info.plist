@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
   <key>NSMicrophoneUsageDescription</key>
-  <string>To talk to Ultron. Your voice is turned into text on this computer. Programs you run in the terminal can also ask for the microphone.</string>
+  <string>To talk to Ami. Your voice is turned into text on this computer. Programs you run in the terminal can also ask for the microphone.</string>
   <key>CFBundleDocumentTypes</key>
   <array>
     <dict>

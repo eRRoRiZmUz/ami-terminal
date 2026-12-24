@@ -17,7 +17,7 @@ Mac, Windows-д зориулсан, төслүүдийг тань төвдөө �
 - **Хайлт.** Терминал доторх бичвэрээс хайна.
 - **Холбоос, файлын зам.** Command (Windows дээр Ctrl) дараад товшиж нээнэ. Скрипт, програмыг нээхгүй, хавтсыг нь харуулна.
 - **HUD.** Цаг, CPU, санах ой, сүлжээ, git, ажиллаж байгаа dev сервер.
-- **Ultron.** Таны компьютер дээр ажилладаг туслах. Алдааг тайлбарлаж, командыг мөрөнд тавина, өөрөө ажиллуулахгүй. Заавал биш, тусад нь суулгана (5 GB орчим).
+- **Ami туслах.** Таны компьютер дээр ажиллана. Алдааг тайлбарлаж, командыг мөрөнд тавина, өөрөө ажиллуулахгүй. Заавал биш, тусад нь суулгана (5 GB орчим).
 - **Тохиргоо.** Хэл, өнгө, фонт, үсгийн хэмжээ, эффект.
 
 ## Товчлол
@@ -53,7 +53,7 @@ A terminal for Mac and Windows built around your projects. In Mongolian and Engl
 - **Command palette** with every action, and **search** in the terminal's text.
 - **Links and file paths** open with Command click (Ctrl on Windows). Scripts and programs are only shown in their folder.
 - **HUD** with the clock, CPU, memory, network, git and running dev servers.
-- **Ultron**, an optional assistant that runs on your own computer (a separate download of about 5 GB). It explains errors and puts commands in the command line, but never runs them.
+- **The Ami assistant**, optional, runs on your own computer (a separate download of about 5 GB). It explains errors and puts commands in the command line, but never runs them.
 - **Settings** for language, colours, font, text size and effects.
 
 The Mac app is one DMG for Apple silicon and Intel, the Windows app a setup file. Neither is signed by a registered developer or notarized: on a Mac, choose Open Anyway in System Settings, Privacy & Security the first time. The Windows version has not been tried on a real computer yet, and neither has the Mac version on an Intel Mac.

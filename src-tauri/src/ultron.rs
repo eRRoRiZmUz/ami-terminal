@@ -227,7 +227,7 @@ fn spawn_server() -> Result<(Child, u16, String), String> {
         .env("NIM_HOST", "http://127.0.0.1:9") // it would ask NVIDIA's server if it is up
         .env("HF_HOME", base().join("speech"))
         .env("HF_HUB_OFFLINE", "1") // the setup script downloaded the speech model
-        .env("ULTRON_STT_HOTWORDS", "Ultron, git, npm, port, terminal")
+        .env("ULTRON_STT_HOTWORDS", "Ami, git, npm, port, terminal")
         .env("PYTHONUTF8", "1")
         .stdin(Stdio::null())
         .stdout(log.try_clone().map_err(|e| e.to_string())?)
@@ -267,11 +267,11 @@ pub fn ultron_ask(state: State<'_, Ultron>, messages: Vec<Message>, on_text: Cha
 }
 
 fn ask(state: &Ultron, messages: Vec<Message>, mut on_text: impl FnMut(String) -> Result<(), String>) -> Result<(), String> {
-    let (port, key) = state.address().ok_or("Ultron is not running")?;
+    let (port, key) = state.address().ok_or("Ami is not running")?;
     let turn = state.turn.fetch_add(1, Ordering::SeqCst) + 1;
     let url = format!("http://127.0.0.1:{port}/v1");
     let models = get(&format!("{url}/models"), &key)?;
-    let model = models["data"][0]["id"].as_str().ok_or("Ultron has no model")?;
+    let model = models["data"][0]["id"].as_str().ok_or("Ami has no model")?;
     let body = json!({ "model": model, "messages": messages, "stream": true, "temperature": 0.3 });
     let res = agent(180)
         .post(format!("{url}/chat/completions"))
@@ -313,7 +313,7 @@ fn transcribe(state: &Ultron, clip: &[u8], format: &str) -> Result<String, Strin
 
 /// Send recordings to the server as a form. An error answer is returned as its status number.
 fn post_clips(state: &Ultron, path: &str, clips: &[&[u8]], format: &str) -> Result<Value, String> {
-    let (port, key) = state.address().ok_or("Ultron is not running")?;
+    let (port, key) = state.address().ok_or("Ami is not running")?;
     let edge = format!("ami-{}", &key[..24]);
     let mut body = format!("--{edge}\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\nen\r\n").into_bytes();
     for (i, clip) in clips.iter().enumerate() {
@@ -442,13 +442,13 @@ mod tests {
         while status(&u) == "starting" && began.elapsed() < Duration::from_secs(90) {
             std::thread::sleep(Duration::from_millis(300));
         }
-        let clip = crate::speech::wav("Ultron, why is port 3000 busy?").unwrap();
+        let clip = crate::speech::wav("Ami, why is port 3000 busy?").unwrap();
         let began = Instant::now();
         let text = transcribe(&u, &clip, "wav");
         println!("{text:?} in {:?}", began.elapsed());
         u.shutdown();
         let text = text.unwrap().to_lowercase();
-        assert!(text.contains("ultron") && text.contains("port"));
+        assert!(text.contains("ami") && text.contains("port"));
     }
 
     /// Learns one system voice, then hears it and another one.
@@ -472,10 +472,10 @@ mod tests {
         while status(&u) == "starting" && began.elapsed() < Duration::from_secs(90) {
             std::thread::sleep(Duration::from_millis(300));
         }
-        let lines = ["Ultron, why did my last command fail?", "Ultron, show me the biggest files here.", "Ultron, which program is using port three thousand?"];
+        let lines = ["Ami, why did my last command fail?", "Ami, show me the biggest files here.", "Ami, which program is using port three thousand?"];
         let clips: Vec<Vec<u8>> = lines.iter().map(|l| say("Daniel", l)).collect();
         let learned = learn(&u, &clips.iter().map(|c| &c[..]).collect::<Vec<_>>(), "wav");
-        let question = "Ultron, how do I list the hidden files in this folder?";
+        let question = "Ami, how do I list the hidden files in this folder?";
         let same = transcribe(&u, &say("Daniel", question), "wav");
         let other = transcribe(&u, &say("Samantha", question), "wav");
         let forgot = forget(&u);

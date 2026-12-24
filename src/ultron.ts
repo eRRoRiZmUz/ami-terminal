@@ -20,14 +20,14 @@ const START_TIMEOUT = 120_000;
 const HISTORY = 6;
 const SPEAK_WAIT_MS = 7000;
 const READ_WAIT_MS = 15_000;
-/** Read aloud to teach Ultron a voice. English, like the questions that follow. */
+/** Read aloud to teach Ami a voice. English, like the questions that follow. */
 const LINES = [
-  "Ultron, why did my last command fail?",
-  "Ultron, show me the biggest files in this folder.",
-  "Ultron, which program is using port three thousand?",
+  "Ami, why did my last command fail?",
+  "Ami, show me the biggest files in this folder.",
+  "Ami, which program is using port three thousand?",
 ];
-/** "Ultron", as speech recognition writes it, at the start of a sentence. */
-const WAKE = /^\W*(?:(?:hey|hi|ok|okay)\W+)?(?:ultron|altron|ultran|oltron|ultra on)\b\W*/i;
+/** "Ami", as speech recognition writes it, at the start of a sentence. */
+const WAKE = /^\W*(?:(?:hey|hi|ok|okay)\W+)?(?:ami|amy|ammy|amie|emi)\b\W*/i;
 const SHELL_LANGS = ["", "sh", "bash", "zsh", "shell", "console", "powershell", "ps1", "pwsh"];
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -242,7 +242,7 @@ export class Ultron {
 
   /**
    * The microphone stays on until the orb is pressed again or the window closes. The first sentence
-   * is a question; after that, sentences without "Ultron" are dropped on this computer.
+   * is a question; after that, sentences without "Ami" are dropped on this computer.
    */
   private async listenOn() {
     this.called = true;
@@ -287,7 +287,7 @@ export class Ultron {
     const os = isWindows ? "Windows" : "macOS";
     const lang = getLang() === "mn" && !spoken ? "Mongolian (Cyrillic)" : "English";
     return (
-      `You are Ultron, a helper inside a terminal app on ${os}. Shell: ${this.deps.shell()}. ` +
+      `You are Ami, a helper inside a terminal app on ${os}. Shell: ${this.deps.shell()}. ` +
       `Current folder: ${prettyPath(this.deps.cwd())}. Always answer in ${lang}, in a few short sentences. ` +
       "Put every command in its own ```sh block. You cannot run anything yourself: the user decides. " +
       "Your first suggestion must be safe and easy to undo: look before changing anything, for example " +

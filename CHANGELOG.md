@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.5.0
+## 0.5.1
 
+- The assistant is now called Ami instead of Ultron. Questions by voice start with "Ami".
 - The AI button starts Claude Code, Codex or Antigravity in the current folder. If it is missing, its official installer waits in the command line.
 - Shells also look for programs in `~/.local/bin`, where many installers put them.
 

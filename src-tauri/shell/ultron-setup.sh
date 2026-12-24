@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs what the Ultron panel of Ami Terminal needs: uv, Ollama, OpenUltron and a model.
+# Installs what the Ami panel of Ami Terminal needs: uv, Ollama, OpenUltron and a model.
 # Everything of OpenUltron goes to ~/.ami/openultron. Safe to run again.
 set -eu
 export UV_HTTP_TIMEOUT=300 # slow connections
@@ -57,4 +57,4 @@ for try in 1 2 3 4 5; do
   [ "$try" -lt 5 ] || exit 1
   sleep 3
 done
-echo "Done. Click the Ami window and ask Ultron something."
+echo "Done. Go back to Ami Terminal and ask Ami something."
