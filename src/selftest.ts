@@ -519,6 +519,20 @@ async function shell() {
     await until("prompt", () => marks().atPrompt);
     return `${last().text}, code ${last().code}`;
   });
+  await check("a missing program's installer waits", async () => {
+    newTab();
+    pane().launch("ami-no-such-program", "echo INSTALLER");
+    await until("the installer", () => /echo INSTALLER$/.test(screen()));
+    must(count() === 1, "it ran");
+    type("\x03");
+    await until("prompt", () => marks().atPrompt);
+    pane().launch("false", "echo INSTALLER");
+    await until("false", () => last().text === "false" && last().code === 1);
+    await sleep(300);
+    must(marks().atPrompt && !/echo INSTALLER$/.test(screen()), "offered for a program that exists");
+    await closePanes([pane()]);
+    return "in the command line, not run";
+  });
   await check("HUD numbers", async () => {
     document.hasFocus = () => true; // the test window doesn't take the keyboard
     const $ = (id: string) => document.getElementById(id)!.textContent!;

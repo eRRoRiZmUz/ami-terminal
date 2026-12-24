@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- The AI button starts Claude Code, Codex or Antigravity in the current folder. If it is missing, its official installer waits in the command line.
+- Shells also look for programs in `~/.local/bin`, where many installers put them.
+
 ## 0.4.0
 
 The first version of Ami written from scratch. Tabs of earlier versions are not carried over.

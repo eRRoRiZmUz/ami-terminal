@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen as on } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { AIS } from "./ai";
 import { Hud, type Project as Editable } from "./hud";
 import { getLang, setLang, t } from "./i18n";
 import { ICON_CLOSE, ICON_HOME, ICON_PLUS, ICON_SETTINGS } from "./icons";
@@ -298,6 +299,7 @@ function drawChrome() {
   drawProjects();
   hud.renderProjects();
   hud.sync();
+  $("ai").title = named("ai");
   $("hud-toggle").title = named("hud");
   $("new-tab").innerHTML = ICON_PLUS;
   $("new-tab").title = $("new-tab").ariaLabel = named("newTab");
@@ -390,6 +392,18 @@ function openPalette() {
   ]);
 }
 
+/** A coding assistant in a new tab, in the folder of the current one. */
+function openAi() {
+  palette(AIS.map((ai) => ({
+    label: ai.name,
+    keys: ai.from,
+    run() {
+      newTab(tab()?.active.cwd);
+      tab()!.active.launch(ai.cmd, isWindows ? ai.windows : ai.unix);
+    },
+  })), t("do_ai"));
+}
+
 /** Folders and scripts from Finder or Explorer. A script only waits in the command line. */
 async function openTargets() {
   for (const { dir, file } of await invoke<{ dir: string; file: string | null }[]>("take_opened")) {
@@ -428,6 +442,7 @@ export function run(action: Action) {
     case "language": return changeLook({ lang: getLang() === "mn" ? "en" : "mn" });
     case "effects": return changeLook({ fx: !hud.fx });
     case "ultron": return hud.open(), $("ul-input").focus();
+    case "ai": return openAi();
     case "addProject": return hud.edit();
     case "editProject": return project.id === HOME ? undefined : hud.edit(project);
     case "deleteProject": return void askDelete(project);
@@ -453,6 +468,7 @@ function listen() {
   // Typing goes on in the terminal after a dialog. "close" doesn't bubble.
   document.addEventListener("close", () => tab()?.active.term.focus(), true);
   $("new-tab").addEventListener("click", () => newTab());
+  $("ai").addEventListener("click", () => run("ai"));
   window.addEventListener("resize", saveSoon);
   window.setInterval(() => document.hidden || void refreshInfo(), 1500);
   let asking = false;

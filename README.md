@@ -12,6 +12,7 @@ Mac, Windows-д зориулсан, төслүүдийг тань төвдөө �
 - **Таб, хуваасан цонх.** Аппыг дахин нээхэд хавтсуудтайгаа буцаж ирнэ.
 - **Командын тэмдэг.** Команд бүрийн хажууд ногоон эсвэл улаан цэг. Гаралтыг хуулах, дахин ажиллуулах, командуудын хооронд үсрэх боломжтой. zsh, bash, PowerShell дээр.
 - **Санал болголт.** zsh, bash дээр түүх, файл, git салбар, `package.json` скриптээс. Баруун сум эсвэл End дарж авна.
+- **AI.** Дээд талын AI товчоор Claude Code, Codex (ChatGPT) эсвэл Antigravity (Gemini)-г тухайн хавтсандаа асаана. Суугаагүй бол албан ёсны суулгагчийг нь командын мөрөнд тавина. Бүртгэлдээ AI програм дотроо нэвтэрнэ, Ami нууц үг, түлхүүрийг тань хардаггүй.
 - **Командын цэс.** Бүх үйлдлийг нэрээр нь хайж ажиллуулна.
 - **Хайлт.** Терминал доторх бичвэрээс хайна.
 - **Холбоос, файлын зам.** Command (Windows дээр Ctrl) дараад товшиж нээнэ. Скрипт, програмыг нээхгүй, хавтсыг нь харуулна.
@@ -24,6 +25,7 @@ Mac, Windows-д зориулсан, төслүүдийг тань төвдөө �
 | Үйлдэл | Mac | Windows |
 |---|---|---|
 | Командын цэс | Shift Command P | Ctrl Shift P |
+| AI | Command I | Ctrl Shift I |
 | Хайлт | Command F | Ctrl Shift F |
 | Тохиргоо | Command , | Ctrl , |
 | Шинэ таб | Command T | Ctrl Shift T |
@@ -47,6 +49,7 @@ A terminal for Mac and Windows built around your projects. In Mongolian and Engl
 - **Tabs and split panes** that come back with their folders when you open the app again.
 - **Command marks.** A green or red dot beside every command, to copy its output, run it again or jump between commands. In zsh, bash and PowerShell.
 - **Suggestions** in zsh and bash from your history, files, git branches and `package.json` scripts. Press the right arrow key or End to take one.
+- **AI.** The AI button starts Claude Code, Codex (ChatGPT) or Antigravity (Gemini) in your folder. If it is missing, its official installer waits in the command line. You sign in inside that program, so Ami never sees your password or key.
 - **Command palette** with every action, and **search** in the terminal's text.
 - **Links and file paths** open with Command click (Ctrl on Windows). Scripts and programs are only shown in their folder.
 - **HUD** with the clock, CPU, memory, network, git and running dev servers.

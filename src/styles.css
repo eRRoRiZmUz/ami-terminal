@@ -140,13 +140,14 @@ main {
 
 /* HUD and Ultron */
 
-#hud-toggle {
-  flex: none; height: 22px; margin-left: auto; padding: 0 8px;
+#ai { margin-left: auto; }
+.chip {
+  flex: none; height: 22px; padding: 0 8px;
   border: 1px solid var(--border); border-radius: 6px;
   background: transparent; color: var(--muted);
   font-weight: 600; font-size: 10.5px; letter-spacing: 0.08em;
 }
-#hud-toggle:hover { color: var(--fg); }
+.chip:hover { color: var(--fg); }
 #hud-toggle[aria-pressed="true"] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 
 #hud {
@@ -242,7 +243,7 @@ main {
   background: transparent; color: var(--muted); font: inherit; cursor: pointer;
 }
 #hud-fx:hover { color: var(--fg); }
-#hud button:focus-visible, #hud-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#hud button:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 #pj-scripts { display: flex; flex-wrap: wrap; gap: 5px; }
 #pj-scripts button { padding: 3px 9px; font: 11.5px var(--mono); }

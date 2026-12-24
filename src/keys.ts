@@ -3,7 +3,7 @@ export const ACTIONS = [
   "newTab", "close", "splitRight", "splitDown", "nextTab", "prevTab", "left", "right", "up", "down",
   "search", "copy", "selectAll", "clear", "prevCommand", "nextCommand",
   "nextProject", "prevProject", "addProject", "editProject", "deleteProject",
-  "hud", "ultron", "bigger", "smaller", "normalSize", "language", "effects", "settings", "palette",
+  "ai", "hud", "ultron", "bigger", "smaller", "normalSize", "language", "effects", "settings", "palette",
 ] as const;
 export type Action = (typeof ACTIONS)[number] | `tab${number}`;
 
@@ -28,6 +28,7 @@ const MAC: Record<string, Action> = {
   "Shift+Meta+KeyP": "palette",
   "Meta+KeyF": "search",
   "Meta+Comma": "settings",
+  "Meta+KeyI": "ai",
   "Meta+KeyJ": "hud",
   "Meta+KeyK": "clear",
   "Meta+KeyA": "selectAll",
@@ -55,6 +56,7 @@ const WINDOWS: Record<string, Action> = {
   "Ctrl+Shift+KeyP": "palette",
   "Ctrl+Shift+KeyF": "search",
   "Ctrl+Comma": "settings",
+  "Ctrl+Shift+KeyI": "ai",
   "Ctrl+Shift+KeyJ": "hud",
   "Ctrl+Shift+KeyC": "copy",
   "Ctrl+Shift+KeyK": "clear",

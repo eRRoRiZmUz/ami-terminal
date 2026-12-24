@@ -5,6 +5,7 @@ import { WebLinksAddon } from "@xterm/addon-web-links";
 import { WebglAddon } from "@xterm/addon-webgl";
 import { Terminal } from "@xterm/xterm";
 import "@xterm/xterm/css/xterm.css";
+import { notFound } from "./ai";
 import { t } from "./i18n";
 import { Ghost } from "./ghost";
 import { controlChar } from "./keys";
@@ -94,6 +95,7 @@ export class Pane {
       },
       prompt: () => {
         if (!this.ready) this.launched = ""; // it ended
+        this.offerInstall(); // before the next command starts
         this.runReady();
       },
       insert: (text) => this.insert(text),
@@ -141,10 +143,24 @@ export class Pane {
     this.term.focus();
   }
 
-  /** Run a project's command as soon as the shell waits for one. */
-  launch(cmd: string) {
+  /** Run a command as soon as the shell waits for one. If the program is missing, `install` waits in the command line. */
+  launch(cmd: string, install = "") {
     this.launched = cmd;
-    this.whenReady(() => this.term.input(`${cmd}\r`));
+    this.whenReady(() => {
+      this.install = install;
+      this.term.input(`${cmd}\r`);
+    });
+  }
+
+  private install = "";
+  private offerInstall() {
+    const c = this.marks.list.at(-1);
+    if (!this.install || c?.code === undefined) return;
+    if (notFound(c.code, this.marks.output(c))) {
+      this.insert(this.install);
+      notice(t("aiInstall"));
+    }
+    this.install = "";
   }
 
   /** Put text in a new shell's command line. It never runs until the user presses Enter. */

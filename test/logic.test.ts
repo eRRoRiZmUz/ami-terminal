@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { notFound } from "../src/ai.ts";
 import { ACTIONS, actionFor, controlChar, shortcut } from "../src/keys.ts";
 import { t } from "../src/i18n.ts";
 import { findPaths } from "../src/links.ts";
@@ -136,4 +137,11 @@ test("Explain sends only the end of the output", () => {
   assert.equal(lastPart(long).split("\n").length, 200);
   assert.ok(lastPart(long).endsWith("299"));
   assert.equal(lastPart("x".repeat(9000)).length, 4000);
+});
+
+test("a missing program, not one that failed", () => {
+  assert.ok(notFound(127, "zsh: command not found: codex"));
+  assert.ok(notFound(1, "    + FullyQualifiedErrorId : CommandNotFoundException"));
+  assert.ok(notFound(1, "codex: The term 'codex' is not recognized as a name of a cmdlet, function"));
+  assert.ok(!notFound(1, "not signed in") && !notFound(0, "") && !notFound(undefined, ""));
 });

@@ -4,12 +4,12 @@ import { el } from "./util";
 
 export interface Item { label: string; keys?: string; run(): void }
 
-/** Every action in one list: type to filter, arrows to choose, Enter to run. */
-export function palette(items: Item[]) {
+/** A list, usually of every action: type to filter, arrows to choose, Enter to run. */
+export function palette(items: Item[], title = t("do_palette")) {
   const box = el("dialog", "dialog palette");
-  box.ariaLabel = t("do_palette");
+  box.ariaLabel = title;
   const field = el("input");
-  field.placeholder = field.ariaLabel = t("paletteHint");
+  field.placeholder = field.ariaLabel = title === t("do_palette") ? t("paletteHint") : title;
   field.spellcheck = false;
   field.setAttribute("role", "combobox");
   field.setAttribute("aria-expanded", "true");
@@ -17,7 +17,7 @@ export function palette(items: Item[]) {
   const list = el("ul");
   list.id = "palette-list";
   list.setAttribute("role", "listbox");
-  list.ariaLabel = t("do_palette");
+  list.ariaLabel = title;
   const none = el("p", "hint");
   none.setAttribute("role", "status");
   let shown: Item[] = [];

@@ -68,6 +68,16 @@ pub fn build(cwd: &str, scripts: &Path) -> CommandBuilder {
     if cfg!(unix) && ["LC_ALL", "LC_CTYPE", "LANG"].iter().all(|k| c.get_env(k).is_none()) {
         c.env("LANG", "en_US.UTF-8");
     }
+    // Many installers, also those of the coding assistants, put programs here without adding it to PATH.
+    let own = Path::new(&home()).join(".local/bin");
+    let path = c.get_env("PATH").map(|p| p.to_os_string()).unwrap_or_default();
+    let mut dirs: Vec<PathBuf> = std::env::split_paths(&path).collect();
+    if !dirs.contains(&own) {
+        dirs.push(own);
+        if let Ok(all) = std::env::join_paths(dirs) {
+            c.env("PATH", all);
+        }
+    }
     // A folder that was deleted since last time would make the shell fail to start.
     c.cwd(if Path::new(cwd).is_dir() { cwd.to_string() } else { home() });
     c
@@ -189,6 +199,8 @@ mod tests {
         let c = build("/no/such/folder", Path::new("/no/scripts"));
         assert_eq!(c.get_cwd().unwrap().to_string_lossy(), home());
         assert_eq!(c.get_env("TERM_PROGRAM").unwrap(), "Ami");
+        let path = c.get_env("PATH").unwrap().to_os_string();
+        assert!(std::env::split_paths(&path).any(|d| d == Path::new(&home()).join(".local/bin")));
     }
 
     #[test]
